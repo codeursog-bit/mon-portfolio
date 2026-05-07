@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="fr" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nathan BONDOMA SOGOYA | Full-Stack Developer</title>
+    <style>
+        :root {
+            --bg-primary: #FAFAF8;
+            --bg-secondary: #F2F0ED;
+            --bg-card: #FFFFFF;
+            --text-primary: #0A0A0A;
+            --text-secondary: #525252;
+            --text-muted: #A3A3A3;
+            --accent-blue: #1D6AE5;
+            --accent-orange: #E85D1A;
+            --accent-blue-light: #EBF1FD;
+            --accent-orange-light: #FDF0EA;
+            --border: #E5E5E3;
+            --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --max-width: 1120px;
+            --transition-speed: 0.2s;
+        }
+        html.dark {
+            --bg-primary: #0C0C0C;
+            --bg-secondary: #141414;
+            --bg-card: #1A1A1A;
+            --text-primary: #F5F5F3;
+            --text-secondary: #A3A3A3;
+            --text-muted: #525252;
+            --accent-blue: #3B82F6;
+            --accent-orange: #F97316;
+            --accent-blue-light: #1D2535;
+            --accent-orange-light: #2A1A0E;
+            --border: #262626;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+        body {
+            background-color: var(--bg-primary);
+            background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-attachment: fixed;
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            font-size: 15px;
+            line-height: 1.5;
+            transition: background var(--transition-speed), color var(--transition-speed);
+            overflow-x: hidden;
+        }
+        html.dark body { background-image: linear-gradient(rgba(38,38,38,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(38,38,38,0.5) 1px, transparent 1px); }
+        h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.05em; line-height: 0.95; }
+        .label-small { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 600; color: var(--text-muted); display: inline-flex; align-items: center; gap: 8px; }
+        .grid-layout { display: grid; grid-template-columns: repeat(12, 1fr); max-width: var(--max-width); margin: 0 auto; border-left: 1px solid var(--border); border-right: 1px solid var(--border); background: var(--bg-primary); transition: background var(--transition-speed); }
+        .grid-cell { grid-column: span 12; border-bottom: 1px solid var(--border); padding: 48px 24px; }
+        @media (min-width: 768px) { .grid-cell { padding: 64px 48px; } }
+        header { position: fixed; top: 0; z-index: 100; width: 100%; background: rgba(250,250,248,0.85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); transition: background var(--transition-speed); }
+        html.dark header { background: rgba(12,12,12,0.85); }
+        nav { max-width: var(--max-width); margin: 0 auto; height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; }
+        .nav-left { display: flex; align-items: center; }
+        .logo { font-weight: 800; font-size: 18px; color: var(--text-primary); text-decoration: none; letter-spacing: -0.04em; display: flex; align-items: center; }
+        .logo-dot { width: 8px; height: 8px; background: var(--accent-orange); border-radius: 50%; margin-left: 3px; }
+        .nav-links { display: none; gap: 32px; position: absolute; left: 50%; transform: translateX(-50%); }
+        @media (min-width: 768px) { .nav-links { display: flex; } }
+        .nav-link { text-decoration: none; color: var(--text-secondary); font-size: 14px; font-weight: 500; transition: color var(--transition-speed); }
+        .nav-link:hover { color: var(--text-primary); }
+        .nav-link.active { color: var(--accent-blue); }
+        .nav-right { display: flex; align-items: center; gap: 16px; }
+        .theme-switch { width: 40px; height: 22px; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 11px; cursor: pointer; position: relative; transition: background var(--transition-speed); }
+        .switch-circle { width: 16px; height: 16px; background: #fff; border-radius: 50%; position: absolute; top: 2px; left: 2px; transition: transform 0.2s cubic-bezier(0.4,0,0.2,1); }
+        html.dark .switch-circle { transform: translateX(16px); background: var(--accent-blue); }
+        .btn-nav { padding: 8px 16px; border: 1px solid var(--border); border-radius: 4px; font-size: 13px; font-weight: 600; text-decoration: none; color: var(--text-primary); transition: all var(--transition-speed); }
+        .btn-nav:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+        @media (max-width: 767px) { .btn-nav { display: none; } }
+        .hamburger { display: block; background: none; border: none; cursor: pointer; color: var(--text-primary); padding: 4px; }
+        @media (min-width: 768px) { .hamburger { display: none; } }
+        .mobile-menu { position: fixed; inset: 0; background: var(--bg-primary); z-index: 200; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px; opacity: 0; visibility: hidden; transform: translateY(-20px); transition: all 0.2s ease; }
+        .mobile-menu.active { opacity: 1; visibility: visible; transform: translateY(0); }
+        .close-menu { position: absolute; top: 24px; right: 24px; background: none; border: none; font-size: 32px; cursor: pointer; color: var(--text-primary); }
+        .mobile-link { font-size: 32px; font-weight: 700; text-decoration: none; color: var(--text-primary); }
+        .mobile-link:nth-child(even) { color: var(--accent-orange); }
+        .mobile-link:nth-child(odd) { color: var(--accent-blue); }
+
+        /* HERO */
+        .hero-cell { padding: 0 !important; overflow: hidden; border-bottom: 1px solid var(--border); }
+        .hero-layout { display: grid; grid-template-columns: 1fr; min-height: calc(100vh - 56px); }
+        @media (min-width: 1024px) { .hero-layout { grid-template-columns: 55fr 45fr; } }
+        .hero-left { padding: 64px 24px; display: flex; flex-direction: column; justify-content: center; }
+        @media (min-width: 768px) { .hero-left { padding: 80px 48px; } }
+        .hero-label { font-size: 11px; font-family: ui-monospace, monospace; color: var(--accent-orange); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 24px; display: flex; align-items: center; gap: 10px; }
+        .pulse-dot { width: 8px; height: 8px; background: #22c55e; border-radius: 50%; display: inline-block; animation: pulse-green 2s infinite; flex-shrink: 0; }
+        @keyframes pulse-green { 0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34,197,94,0.7); } 70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(34,197,94,0); } 100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34,197,94,0); } }
+        .name-row { display: flex; flex-direction: column; margin-bottom: 16px; }
+        .name-bold { font-size: 64px; font-weight: 700; color: var(--text-primary); letter-spacing: -0.03em; line-height: 1; }
+        .name-light { font-size: 64px; font-weight: 300; color: var(--text-secondary); letter-spacing: -0.03em; line-height: 1; }
+        @media (max-width: 768px) { .name-bold, .name-light { font-size: 42px; } }
+        .role-line { font-size: 22px; margin-bottom: 24px; }
+        .role-accent { color: var(--accent-blue); font-weight: 600; }
+        .role-muted { color: var(--text-secondary); font-weight: 400; }
+        .hero-desc { font-size: 17px; color: var(--text-secondary); line-height: 1.7; max-width: 460px; margin-bottom: 32px; }
+        .hero-cta-row { display: flex; gap: 12px; margin-bottom: 40px; flex-wrap: wrap; }
+        .btn { padding: 12px 24px; border-radius: 6px; font-size: 15px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: all var(--transition-speed); cursor: pointer; border: none; font-family: var(--font-sans); }
+        .btn-primary { background: var(--accent-blue); color: #fff; }
+        .btn-primary:hover { filter: brightness(0.9); }
+        .btn-secondary { background: transparent; color: var(--text-primary); border: 1px solid var(--border); }
+        .btn-secondary:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+        .btn-cv { background: var(--accent-orange); color: #fff; }
+        .btn-cv:hover { filter: brightness(0.9); }
+        .stack-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+        .stack-label { font-size: 13px; color: var(--text-muted); margin-right: 4px; }
+        .stack-pill { background: var(--bg-secondary); border: 1px solid var(--border); padding: 6px 10px; font-size: 12px; font-family: ui-monospace, monospace; border-radius: 4px; color: var(--text-secondary); }
+        .hero-right { padding: 48px 24px; background: var(--bg-secondary); display: flex; align-items: center; justify-content: center; border-left: 1px solid var(--border); position: relative; overflow: hidden; }
+        @media (max-width: 1024px) { .hero-right { border-left: none; border-top: 1px solid var(--border); padding: 64px 24px; min-height: 400px; } }
+
+        /* Hero image background */
+        .hero-bg-img { position: absolute; inset: 0; z-index: 0; }
+        .hero-bg-img img { width: 100%; height: 100%; object-fit: cover; opacity: 0.08; }
+        html.dark .hero-bg-img img { opacity: 0.05; }
+
+        /* Terminal */
+        .terminal { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; width: 100%; max-width: 500px; box-shadow: 0 20px 60px rgba(0,0,0,0.15); overflow: hidden; position: relative; z-index: 1; }
+        .terminal-header { height: 36px; background: var(--bg-secondary); border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 16px; position: relative; }
+        .terminal-dots { display: flex; gap: 8px; }
+        .dot { width: 10px; height: 10px; border-radius: 50%; }
+        .dot-red { background: #FF5F57; }
+        .dot-yellow { background: #FFBD2E; }
+        .dot-green { background: #28C840; }
+        .terminal-title { position: absolute; left: 50%; transform: translateX(-50%); font-family: ui-monospace, monospace; font-size: 12px; color: var(--text-muted); }
+        .terminal-content { padding: 24px; font-family: ui-monospace, monospace; font-size: 13px; line-height: 2; }
+        .term-blue { color: var(--accent-blue); }
+        .term-white { color: var(--text-primary); }
+        .term-muted { color: var(--text-secondary); }
+        .term-orange { color: var(--accent-orange); }
+        .term-green { color: #22c55e; }
+        .cursor { display: inline-block; width: 8px; height: 14px; background: var(--text-primary); vertical-align: middle; margin-left: 2px; animation: blink 1s step-end infinite; }
+        @keyframes blink { from, to { opacity: 1; } 50% { opacity: 0; } }
+
+        .scroll-indicator { position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; z-index: 2; }
+        @media (max-width: 1024px) { .scroll-indicator { display: none; } }
+        .scroll-line { width: 1px; height: 40px; background: var(--border); animation: line-pulse 2s infinite; }
+        .scroll-text { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); }
+        @keyframes line-pulse { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+        /* PROJECTS */
+        .projects-header { display: flex; flex-direction: column; gap: 24px; margin-bottom: 48px; }
+        @media (min-width: 768px) { .projects-header { flex-direction: row; justify-content: space-between; align-items: flex-end; } }
+        .projects-title-block h2 { font-size: 40px; margin-top: 8px; margin-bottom: 8px; }
+        .projects-subtitle { color: var(--text-secondary); font-size: 16px; }
+        .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+        .filter-pill { padding: 8px 16px; border-radius: 40px; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid var(--border); background: var(--bg-secondary); color: var(--text-secondary); transition: all var(--transition-speed); }
+        .filter-pill.active { background: var(--accent-blue); color: white; border-color: var(--accent-blue); }
+
+        /* Featured */
+        .featured-project { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 48px; overflow: hidden; display: grid; grid-template-columns: 1fr; }
+        @media (min-width: 1024px) { .featured-project { grid-template-columns: 60fr 40fr; } }
+        .featured-info { padding: 48px; display: flex; flex-direction: column; gap: 20px; }
+        .project-badge { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; color: var(--accent-orange); background: var(--accent-orange-light); padding: 4px 12px; border-radius: 4px; width: fit-content; letter-spacing: 0.05em; }
+        .featured-title { font-size: 32px; margin-bottom: 4px; }
+        .featured-subtitle { font-size: 18px; color: var(--text-secondary); }
+        .featured-desc { font-size: 15px; line-height: 1.7; color: var(--text-secondary); }
+        .featured-features { list-style: none; }
+        .featured-features li { position: relative; padding-left: 20px; font-size: 14px; color: var(--text-primary); margin-bottom: 8px; }
+        .featured-features li::before { content: "—"; position: absolute; left: 0; color: var(--text-muted); }
+        .featured-links { display: flex; gap: 24px; align-items: center; margin-top: 8px; }
+        .featured-link-main { color: var(--accent-blue); text-decoration: none; font-weight: 700; font-size: 15px; }
+        .featured-link-main:hover { text-decoration: underline; }
+        .featured-link-url { color: var(--text-muted); font-family: ui-monospace, monospace; font-size: 13px; }
+        .featured-visual { background: var(--bg-secondary); display: flex; align-items: center; justify-content: center; border-left: 1px solid var(--border); position: relative; overflow: hidden; min-height: 320px; }
+        @media (max-width: 1024px) { .featured-visual { border-left: none; border-top: 1px solid var(--border); } }
+        .featured-img { position: absolute; inset: 0; }
+        .featured-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+        .featured-visual:hover .featured-img img { transform: scale(1.04); }
+        .featured-img-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(29,106,229,0.15) 0%, rgba(232,93,26,0.1) 100%); z-index: 1; }
+
+        /* Grid cards */
+        .projects-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+        @media (min-width: 640px) { .projects-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 1024px) { .projects-grid { grid-template-columns: repeat(3, 1fr); } }
+        .grid-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; display: flex; flex-direction: column; position: relative; transition: border-color 0.2s ease, transform 0.2s ease; overflow: hidden; }
+        .grid-card:hover { border-color: var(--accent-blue); transform: translateY(-4px); }
+        .card-image { width: 100%; height: 180px; background: var(--bg-secondary); border-bottom: 1px solid var(--border); overflow: hidden; position: relative; }
+        .card-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+        .grid-card:hover .card-image img { transform: scale(1.08); }
+        .card-image-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.3) 100%); }
+        .card-content { padding: 24px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+        .card-project-num { position: absolute; top: 16px; right: 16px; font-family: ui-monospace, monospace; font-size: 11px; color: rgba(255,255,255,0.8); background: rgba(0,0,0,0.4); padding: 2px 8px; border-radius: 4px; backdrop-filter: blur(4px); z-index: 2; }
+        .card-status-row { display: flex; align-items: center; gap: 8px; }
+        .status-dot-s { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+        .status-green { background: #22c55e; }
+        .status-amber { background: #f59e0b; }
+        .card-title { font-size: 18px; font-weight: 700; }
+        .card-type { font-size: 13px; color: var(--text-muted); margin-top: -4px; }
+        .card-desc { font-size: 13.5px; color: var(--text-secondary); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .card-tech-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+        .card-tech-pill { padding: 3px 8px; background: var(--accent-blue-light); color: var(--accent-blue); font-size: 11px; font-weight: 600; border-radius: 4px; }
+        .card-divider { height: 1px; background: var(--border); }
+        .card-footer { display: flex; justify-content: space-between; align-items: center; }
+        .card-link { font-size: 13px; font-weight: 600; color: var(--accent-blue); text-decoration: none; }
+        .card-date { font-size: 13px; color: var(--text-muted); }
+
+        /* ABOUT */
+        .content-split { display: grid; grid-template-columns: 1fr; gap: 48px; }
+        @media (min-width: 768px) { .content-split { grid-template-columns: 200px 1fr; } }
+        .about-layout { display: grid; grid-template-columns: 1fr; gap: 48px; }
+        @media (min-width: 1024px) { .about-layout { grid-template-columns: 55fr 45fr; gap: 64px; } }
+        .about-img-card { width: 100%; height: 340px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); position: relative; }
+        .about-img-card img { width: 100%; height: 100%; object-fit: cover; }
+        .about-img-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(29,106,229,0.12) 0%, rgba(232,93,26,0.08) 100%); }
+
+        .facts-row { display: flex; gap: 40px; flex-wrap: wrap; margin-top: 48px; }
+        .fact-card { display: flex; flex-direction: column; }
+        .fact-number { font-size: 48px; font-weight: 700; font-family: ui-monospace, monospace; line-height: 1; color: var(--accent-blue); }
+        .fact-number.orange { color: var(--accent-orange); }
+        .fact-label { font-size: 13px; color: var(--text-muted); margin-top: 6px; }
+
+        .skills-container { display: flex; flex-direction: column; gap: 14px; }
+        .skill-group { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; display: flex; flex-direction: column; gap: 14px; border-left-width: 2px; }
+        .skill-group.blue { border-left-color: var(--accent-blue); }
+        .skill-group.orange { border-left-color: var(--accent-orange); }
+        .skill-group.gray { border-left-color: #525252; }
+        .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+        .skill-tag { padding: 4px 8px; font-size: 12px; font-weight: 600; border-radius: 4px; }
+        .skill-tag.blue { background: var(--accent-blue-light); color: var(--accent-blue); }
+        .skill-tag.orange { background: var(--accent-orange-light); color: var(--accent-orange); }
+        .skill-tag.gray { background: var(--bg-card); border: 1px solid var(--border); color: var(--text-secondary); }
+
+        .education-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 20px; display: flex; gap: 16px; margin-top: 4px; }
+        .edu-icon { width: 40px; height: 40px; background: var(--accent-blue-light); color: var(--accent-blue); display: flex; align-items: center; justify-content: center; border-radius: 4px; font-weight: 800; font-size: 13px; flex-shrink: 0; }
+        .edu-info h4 { font-size: 14px; margin-bottom: 2px; }
+        .edu-info p { font-size: 13px; color: var(--text-secondary); margin-bottom: 2px; }
+        .edu-info .edu-meta { font-size: 12px; color: var(--text-muted); }
+        .badge-scientific { display: inline-block; background: var(--accent-orange-light); color: var(--accent-orange); font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; margin-top: 6px; }
+
+        /* CV Section */
+        .cv-section { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+        .cv-preview-banner { background: var(--bg-secondary); border-bottom: 1px solid var(--border); padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: gap; gap: 16px; }
+        .cv-doc-icon { display: flex; align-items: center; gap: 12px; }
+        .cv-icon-box { width: 44px; height: 44px; background: var(--accent-blue-light); border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+        .cv-icon-box svg { color: var(--accent-blue); }
+        .cv-info h4 { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+        .cv-info p { font-size: 12px; color: var(--text-muted); }
+        .cv-body { padding: 32px 24px; display: flex; flex-direction: column; gap: 20px; }
+        .cv-highlights { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+        .cv-hl-item { display: flex; align-items: flex-start; gap: 10px; }
+        .cv-hl-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-blue); flex-shrink: 0; margin-top: 6px; }
+        .cv-hl-dot.orange { background: var(--accent-orange); }
+        .cv-hl-text { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+        .cv-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+        /* CONTACT */
+        .contact-layout { display: grid; grid-template-columns: 1fr; gap: 48px; }
+        @media (min-width: 1024px) { .contact-layout { grid-template-columns: 1fr 1fr; } }
+        .contact-card { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 6px; padding: 16px; display: flex; align-items: center; gap: 16px; }
+        .contact-icon { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; color: var(--accent-blue); flex-shrink: 0; }
+        .contact-form { display: grid; gap: 20px; }
+        .form-row { display: grid; grid-template-columns: 1fr; gap: 20px; }
+        @media (min-width: 640px) { .form-row { grid-template-columns: 1fr 1fr; } }
+        .input-group { display: flex; flex-direction: column; gap: 6px; }
+        .input-group label { font-size: 13px; color: var(--text-secondary); }
+        .input-group input, .input-group textarea { background: var(--bg-card); border: 1px solid var(--border); padding: 12px 16px; border-radius: 6px; font-size: 15px; color: var(--text-primary); transition: border-color 0.2s; width: 100%; font-family: var(--font-sans); }
+        .input-group input:focus, .input-group textarea:focus { outline: none; border-color: var(--accent-blue); }
+        .btn-submit { background: var(--accent-orange); color: white; font-weight: 700; padding: 14px; border-radius: 6px; border: none; cursor: pointer; transition: filter 0.2s; font-size: 15px; font-family: var(--font-sans); }
+        .btn-submit:hover { filter: brightness(0.9); }
+
+        footer { max-width: var(--max-width); margin: 0 auto; border: 1px solid var(--border); border-top: none; padding: 40px 48px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; gap: 24px; background: var(--bg-secondary); }
+        @media (min-width: 768px) { footer { flex-direction: row; } }
+
+        section { opacity: 0; transform: translateY(24px); transition: opacity 0.5s, transform 0.5s; }
+        section.visible { opacity: 1; transform: none; }
+        html { scroll-behavior: smooth; }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: var(--border); }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-left">
+                <a href="#" class="logo">NS<span class="logo-dot"></span></a>
+            </div>
+            <div class="nav-links">
+                <a href="#projects" class="nav-link">Projets</a>
+                <a href="#about" class="nav-link">À propos</a>
+                <a href="#cv" class="nav-link">CV</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-right">
+                <div class="theme-switch" id="theme-toggle"><div class="switch-circle"></div></div>
+                <a href="mailto:sogoyanathn52@gmail.com" class="btn-nav">Me contacter</a>
+                <button class="hamburger" id="nav-open">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <div class="mobile-menu" id="mobile-menu">
+        <button class="close-menu" id="nav-close">×</button>
+        <a href="#projects" class="mobile-link">Projets</a>
+        <a href="#about" class="mobile-link">À propos</a>
+        <a href="#cv" class="mobile-link">CV</a>
+        <a href="#contact" class="mobile-link">Contact</a>
+    </div>
+
+    <main class="grid-layout" style="margin-top:56px">
+
+        <!-- ═══ HERO ═══ -->
+        <section class="grid-cell hero-cell">
+            <div class="hero-layout">
+                <div class="hero-left">
+                    <div class="hero-label">
+                        <span class="pulse-dot"></span>
+                        Disponible pour de nouveaux projets ✦
+                    </div>
+                    <div class="name-row">
+                        <span class="name-bold">BONDOMA</span>
+                        <span class="name-light">SOGOYA Nathan</span>
+                    </div>
+                    <div class="role-line">
+                        <span class="role-accent">Développeur Full-Stack</span>
+                        <span class="role-muted"> · Next.js & PostgreSQL</span>
+                    </div>
+                    <p class="hero-desc">
+                        Je conçois des applications web complètes — du schéma Prisma jusqu'à l'interface finale. Basé à Pointe-Noire, Congo. Bac D · Licence 3 · Spécialiste prompt engineering.
+                    </p>
+                    <div class="hero-cta-row">
+                        <a href="#projects" class="btn btn-primary">Voir mes projets</a>
+                        <a href="#cv" class="btn btn-cv">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            Mon CV
+                        </a>
+                        <a href="mailto:sogoyanathn52@gmail.com" class="btn btn-secondary">Contact</a>
+                    </div>
+                    <div class="stack-row">
+                        <span class="stack-label">Stack :</span>
+                        <span class="stack-pill">Next.js 14</span>
+                        <span class="stack-pill">PostgreSQL</span>
+                        <span class="stack-pill">Prisma</span>
+                        <span class="stack-pill">TypeScript</span>
+                        <span class="stack-pill">Tailwind</span>
+                        <span class="stack-pill">NestJS</span>
+                    </div>
+                </div>
+                <div class="hero-right">
+                    <!-- Image de fond tech dans le panneau droit -->
+                    <div class="hero-bg-img">
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=1200" alt="Code background">
+                    </div>
+                    <div class="terminal">
+                        <div class="terminal-header">
+                            <div class="terminal-dots">
+                                <div class="dot dot-red"></div>
+                                <div class="dot dot-yellow"></div>
+                                <div class="dot dot-green"></div>
+                            </div>
+                            <div class="terminal-title">nathan@2i ~ pointe-noire</div>
+                        </div>
+                        <div class="terminal-content">
+                            <div><span class="term-blue">$</span> <span class="term-white">whoami</span></div>
+                            <div class="term-muted">> Nathan, 22 ans · Full-Stack Dev · Congo</div>
+                            <div><span class="term-blue">$</span> <span class="term-white">cat stack.json</span></div>
+                            <div class="term-muted">> { "primary": "Next.js 14 fullstack",</div>
+                            <div class="term-muted">>   "db": "PostgreSQL + Prisma ORM",</div>
+                            <div class="term-muted">>   "extra": "NestJS · TypeScript",</div>
+                            <div class="term-muted">>   "superpower": "Prompt Engineering" }</div>
+                            <div><span class="term-blue">$</span> <span class="term-white">git log --oneline -3</span></div>
+                            <div class="term-orange">> a1f3c2e feat: deploy konza-rh.app ✓</div>
+                            <div class="term-orange">> 7b2d9f1 feat: e-commerce complete</div>
+                            <div class="term-orange">> 9d1f7b3 wip: emploi-serieuse-242</div>
+                            <div><span class="term-blue">$</span> <span class="term-green">● open to work</span><span class="cursor"></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <div class="scroll-line"></div>
+                <span class="scroll-text">Défiler</span>
+            </div>
+        </section>
+
+        <!-- ═══ PROJETS ═══ -->
+        <section id="projects" class="grid-cell">
+            <div class="projects-header">
+                <div class="projects-title-block">
+                    <div class="label-small" style="color:var(--accent-orange)">// PROJETS</div>
+                    <h2>Ce que j'ai construit</h2>
+                    <p class="projects-subtitle">Applications réelles, déployées, en production.</p>
+                </div>
+                <div class="filter-pills">
+                    <div class="filter-pill active" data-filter="all">Tous</div>
+                    <div class="filter-pill" data-filter="nextjs">Next.js</div>
+                    <div class="filter-pill" data-filter="api">API</div>
+                    <div class="filter-pill" data-filter="ecommerce">E-commerce</div>
+                    <div class="filter-pill" data-filter="rh">RH</div>
+                </div>
+            </div>
+
+            <!-- Featured : Konza RH -->
+            <div class="featured-project" data-category="nextjs rh">
+                <div class="featured-info">
+                    <div class="project-badge">
+                        <span class="pulse-dot"></span>
+                        DÉPLOYÉ EN PRODUCTION
+                    </div>
+                    <div>
+                        <h3 class="featured-title">Konza RH</h3>
+                        <p class="featured-subtitle">Plateforme RH pour PME congolaises</p>
+                    </div>
+                    <p class="featured-desc">Solution complète de digitalisation des ressources humaines conçue pour le marché local. Permet aux entreprises de gérer employés, contrats, congés et paie — avec des tableaux de bord analytiques en temps réel.</p>
+                    <ul class="featured-features">
+                        <li>Gestion complète des employés, contrats, congés et absences</li>
+                        <li>Tableaux de bord analytiques RH avec indicateurs temps réel</li>
+                        <li>Auth multi-rôles (DRH / Manager / Employé) — cookies HTTP-only</li>
+                        <li>Architecture Next.js 14 fullstack — API Routes + PostgreSQL + Prisma</li>
+                    </ul>
+                    <div class="card-tech-row">
+                        <span class="card-tech-pill">Next.js 14</span>
+                        <span class="card-tech-pill">PostgreSQL</span>
+                        <span class="card-tech-pill">Prisma ORM</span>
+                        <span class="card-tech-pill">Tailwind CSS</span>
+                        <span class="card-tech-pill">TypeScript</span>
+                        <span class="card-tech-pill">Vercel</span>
+                    </div>
+                    <div class="featured-links">
+                        <a href="https://konza-rh.app.vercel.app" target="_blank" class="featured-link-main">Voir le projet →</a>
+                        <span class="featured-link-url">konza-rh.app.vercel.app</span>
+                    </div>
+                </div>
+                <div class="featured-visual">
+                    <div class="featured-img">
+                        <!-- Image dashboard / data analytics -->
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=1200" alt="Konza RH Dashboard">
+                    </div>
+                    <div class="featured-img-overlay"></div>
+                </div>
+            </div>
+
+            <!-- Grille -->
+            <div class="projects-grid">
+
+                <div class="grid-card" data-category="nextjs api">
+                    <div class="card-image">
+                        <!-- Calendrier / planning / réservation -->
+                        <img src="https://images.unsplash.com/photo-1506784919140-50d486f059c4?auto=format&fit=crop&q=80&w=800" alt="App réservation">
+                        <div class="card-image-overlay"></div>
+                        <span class="card-project-num">01</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-status-row"><span class="status-dot-s status-green"></span><span class="label-small">Live</span></div>
+                        <h3 class="card-title">App de Réservation</h3>
+                        <span class="card-type">Booking & Agenda en ligne</span>
+                        <p class="card-desc">Système complet de prise de RDV avec gestion des disponibilités, confirmation email automatique et back-office admin.</p>
+                        <div class="card-tech-row">
+                            <span class="card-tech-pill">Next.js</span>
+                            <span class="card-tech-pill">PostgreSQL</span>
+                            <span class="card-tech-pill">Prisma</span>
+                            <span class="card-tech-pill">Resend</span>
+                        </div>
+                        <div class="card-divider"></div>
+                        <div class="card-footer">
+                            <a href="#" class="card-link">Voir le projet →</a>
+                            <span class="card-date">2024</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-card" data-category="nextjs ecommerce">
+                    <div class="card-image">
+                        <!-- Shopping / e-commerce -->
+                        <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&q=80&w=800" alt="E-commerce">
+                        <div class="card-image-overlay"></div>
+                        <span class="card-project-num">02</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-status-row"><span class="status-dot-s status-green"></span><span class="label-small">Live</span></div>
+                        <h3 class="card-title">E-commerce Fullstack</h3>
+                        <span class="card-type">Boutique en ligne complète</span>
+                        <p class="card-desc">Boutique avec catalogue produits, panier dynamique, tunnel de paiement et interface d'administration back-office complète.</p>
+                        <div class="card-tech-row">
+                            <span class="card-tech-pill">Next.js</span>
+                            <span class="card-tech-pill">Prisma</span>
+                            <span class="card-tech-pill">PostgreSQL</span>
+                            <span class="card-tech-pill">Stripe</span>
+                        </div>
+                        <div class="card-divider"></div>
+                        <div class="card-footer">
+                            <a href="#" class="card-link">Voir le projet →</a>
+                            <span class="card-date">2024</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-card" data-category="nextjs">
+                    <div class="card-image">
+                        <!-- Écriture / blog / contenu -->
+                        <img src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&q=80&w=800" alt="Blog Technique">
+                        <div class="card-image-overlay"></div>
+                        <span class="card-project-num">03</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-status-row"><span class="status-dot-s status-green"></span><span class="label-small">Live</span></div>
+                        <h3 class="card-title">Blog Technique</h3>
+                        <span class="card-type">Content Management System</span>
+                        <p class="card-desc">Plateforme de contenu avec CMS headless, rendu statique SSG optimisé SEO et moteur de recherche intégré.</p>
+                        <div class="card-tech-row">
+                            <span class="card-tech-pill">Next.js</span>
+                            <span class="card-tech-pill">MDX</span>
+                            <span class="card-tech-pill">Contentlayer</span>
+                        </div>
+                        <div class="card-divider"></div>
+                        <div class="card-footer">
+                            <a href="#" class="card-link">Voir le projet →</a>
+                            <span class="card-date">2023</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-card" data-category="nextjs">
+                    <div class="card-image">
+                        <!-- Design / web / interface -->
+                        <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&q=80&w=800" alt="Site Vitrine">
+                        <div class="card-image-overlay"></div>
+                        <span class="card-project-num">04</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-status-row"><span class="status-dot-s status-green"></span><span class="label-small">Live</span></div>
+                        <h3 class="card-title">Site Vitrine Pro</h3>
+                        <span class="card-type">Présentation d'entreprise</span>
+                        <p class="card-desc">Site haute performance pour client local à Pointe-Noire. Design minimaliste, animations CSS précises, score Lighthouse 98+.</p>
+                        <div class="card-tech-row">
+                            <span class="card-tech-pill">Next.js</span>
+                            <span class="card-tech-pill">Tailwind CSS</span>
+                            <span class="card-tech-pill">Vercel</span>
+                        </div>
+                        <div class="card-divider"></div>
+                        <div class="card-footer">
+                            <a href="#" class="card-link">Voir le projet →</a>
+                            <span class="card-date">2023</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-card" data-category="nextjs api rh">
+                    <div class="card-image">
+                        <!-- Emploi / recrutement / personnes au travail -->
+                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80&w=800" alt="Plateforme Emploi 242">
+                        <div class="card-image-overlay"></div>
+                        <span class="card-project-num">05</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-status-row"><span class="status-dot-s status-amber"></span><span class="label-small">En cours</span></div>
+                        <h3 class="card-title">Emploi Sérieuse 242</h3>
+                        <span class="card-type">Plateforme emploi — Congo</span>
+                        <p class="card-desc">Portail de recrutement local avec validation admin, matching candidats/entreprises, messagerie et paiement MTN/Airtel Money.</p>
+                        <div class="card-tech-row">
+                            <span class="card-tech-pill">Next.js 14</span>
+                            <span class="card-tech-pill">NestJS</span>
+                            <span class="card-tech-pill">PostgreSQL</span>
+                        </div>
+                        <div class="card-divider"></div>
+                        <div class="card-footer">
+                            <span class="card-link" style="opacity:0.45;cursor:default">Bientôt disponible →</span>
+                            <span class="card-date">2025</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-card" data-category="api">
+                    <div class="card-image">
+                        <!-- IA / code / prompt -->
+                        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=800" alt="Prompt Engineering">
+                        <div class="card-image-overlay"></div>
+                        <span class="card-project-num">06</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-status-row"><span class="status-dot-s status-green"></span><span class="label-small">Spécialité active</span></div>
+                        <h3 class="card-title">Prompt Engineering</h3>
+                        <span class="card-type">IA · Automatisation · Outils</span>
+                        <p class="card-desc">Conception de systèmes de prompts structurés pour générer des interfaces, accélérer le dev et automatiser des workflows avec l'IA.</p>
+                        <div class="card-tech-row">
+                            <span class="card-tech-pill">Claude API</span>
+                            <span class="card-tech-pill">Gemini</span>
+                            <span class="card-tech-pill">GPT-4</span>
+                        </div>
+                        <div class="card-divider"></div>
+                        <div class="card-footer">
+                            <span class="card-link" style="color:var(--accent-orange)">Compétence transversale</span>
+                            <span class="card-date">2024–25</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ═══ À PROPOS ═══ -->
+        <section id="about" class="grid-cell">
+            <div class="content-split">
+                <div>
+                    <div class="label-small" style="color:var(--accent-orange)">// À PROPOS</div>
+                </div>
+                <div class="about-layout">
+
+                    <!-- Colonne gauche texte -->
+                    <div style="display:flex;flex-direction:column;gap:32px">
+                        <!-- Image About : abstract tech / code -->
+                        <div class="about-img-card">
+                            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=1000" alt="Tech circuits">
+                        </div>
+
+                        <div>
+                            <h2 style="font-size:40px;line-height:1;margin-bottom:24px">Développeur,<br>pas juste codeur</h2>
+                            <div style="display:flex;flex-direction:column;gap:18px;max-width:580px">
+                                <p style="font-size:15.5px;line-height:1.8;color:var(--text-secondary)">
+                                    À 22 ans, j'ai conçu et déployé plusieurs applications en production — du e-commerce à la gestion RH — sans jamais partir d'un template. Je travaille avec Next.js comme environnement principal, en fullstack intégral : du schéma Prisma jusqu'à l'UI finale.
+                                </p>
+                                <p style="font-size:15.5px;line-height:1.8;color:var(--text-secondary)">
+                                    Actuellement en fin de <strong>Licence 3 à l'Institut International 2i</strong> de Pointe-Noire. Mon Bac D (sciences) m'a donné une rigueur analytique qui se retrouve dans ma façon de décomposer les problèmes avant d'écrire la première ligne de code.
+                                </p>
+                                <p style="font-size:15.5px;line-height:1.8;color:var(--text-secondary)">
+                                    Ma vraie spécialité : le <strong style="color:var(--accent-orange)">prompt engineering</strong>. Je traite l'IA comme un outil d'ingénierie — pas de la magie, de la méthode. Des systèmes de prompts structurés qui me permettent de construire plus vite et plus précisément.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="facts-row">
+                            <div class="fact-card">
+                                <span class="fact-number" data-target="6">0</span>
+                                <span class="fact-label">projets réalisés</span>
+                            </div>
+                            <div class="fact-card">
+                                <span class="fact-number orange" data-target="22">0</span>
+                                <span class="fact-label">ans</span>
+                            </div>
+                            <div class="fact-card">
+                                <span class="fact-number" data-target="3">0</span>
+                                <span class="fact-label">ans de pratique</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Colonne droite compétences -->
+                    <div class="skills-container">
+                        <div class="skill-group blue">
+                            <h3 style="font-size:13px;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-secondary)">Frontend & Fullstack</h3>
+                            <div class="skill-tags">
+                                <span class="skill-tag blue">Next.js 14</span>
+                                <span class="skill-tag blue">React 18</span>
+                                <span class="skill-tag blue">TypeScript</span>
+                                <span class="skill-tag blue">Tailwind CSS</span>
+                                <span class="skill-tag blue">HTML / CSS / JS</span>
+                            </div>
+                        </div>
+                        <div class="skill-group orange">
+                            <h3 style="font-size:13px;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-secondary)">Backend & Base de données</h3>
+                            <div class="skill-tags">
+                                <span class="skill-tag orange">Next.js API Routes</span>
+                                <span class="skill-tag orange">NestJS</span>
+                                <span class="skill-tag orange">PostgreSQL</span>
+                                <span class="skill-tag orange">Prisma ORM</span>
+                                <span class="skill-tag orange">REST API</span>
+                                <span class="skill-tag orange">Cookies HTTP-only</span>
+                            </div>
+                        </div>
+                        <div class="skill-group gray">
+                            <h3 style="font-size:13px;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-secondary)">Outils, IA & Méthodes</h3>
+                            <div class="skill-tags">
+                                <span class="skill-tag gray">Git / GitHub</span>
+                                <span class="skill-tag gray">Vercel</span>
+                                <span class="skill-tag gray">Prompt Engineering</span>
+                                <span class="skill-tag gray">Claude · Gemini · GPT</span>
+                                <span class="skill-tag gray">Linux basics</span>
+                                <span class="skill-tag gray">Supabase / Neon</span>
+                            </div>
+                        </div>
+
+                        <div class="education-card">
+                            <div class="edu-icon">2i</div>
+                            <div class="edu-info">
+                                <h4>Institut International 2i — Pointe-Noire</h4>
+                                <p>Licence en Informatique (L3)</p>
+                                <div class="edu-meta">Pointe-Noire, République du Congo · 2022 – 2025</div>
+                                <span class="badge-scientific">Bac D — Série scientifique</span>
+                            </div>
+                        </div>
+
+                        <div style="background:var(--bg-secondary);border:1px solid var(--border);border-radius:8px;padding:18px 20px;border-left:2px solid var(--accent-blue)">
+                            <div class="label-small" style="margin-bottom:14px">Approche & valeurs</div>
+                            <div style="display:flex;flex-direction:column;gap:10px">
+                                <div style="display:flex;gap:10px;font-size:13.5px;color:var(--text-secondary)"><span style="color:var(--accent-blue);font-weight:700;flex-shrink:0">→</span>Code production-ready dès le premier déploiement</div>
+                                <div style="display:flex;gap:10px;font-size:13.5px;color:var(--text-secondary)"><span style="color:var(--accent-blue);font-weight:700;flex-shrink:0">→</span>Solutions adaptées au marché congolais et africain</div>
+                                <div style="display:flex;gap:10px;font-size:13.5px;color:var(--text-secondary)"><span style="color:var(--accent-orange);font-weight:700;flex-shrink:0">→</span>IA comme levier d'ingénierie, pas comme raccourci</div>
+                                <div style="display:flex;gap:10px;font-size:13.5px;color:var(--text-secondary)"><span style="color:var(--accent-orange);font-weight:700;flex-shrink:0">→</span>Comprendre le problème métier avant le code</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ CV ═══ -->
+        <section id="cv" class="grid-cell">
+            <div style="margin-bottom:40px">
+                <div class="label-small" style="color:var(--accent-orange);margin-bottom:8px">// CURRICULUM VITÆ</div>
+                <h2 style="font-size:40px;margin-bottom:8px">Mon CV complet</h2>
+                <p style="color:var(--text-secondary)">Téléchargeable en PDF · Mis à jour 2025</p>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr;gap:32px">
+                <!-- Grande image tech -->
+                <div style="width:100%;height:220px;border-radius:8px;overflow:hidden;border:1px solid var(--border);position:relative">
+                    <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&q=80&w=1400" alt="Code tech" style="width:100%;height:100%;object-fit:cover">
+                    <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(29,106,229,0.35) 0%,rgba(232,93,26,0.25) 100%);display:flex;align-items:center;justify-content:center">
+                        <div style="text-align:center;color:white">
+                            <div style="font-size:13px;font-family:ui-monospace,monospace;letter-spacing:0.1em;opacity:0.8;margin-bottom:8px">BONDOMA SOGOYA Nathan</div>
+                            <div style="font-size:28px;font-weight:800;letter-spacing:-0.02em">Développeur Full-Stack</div>
+                            <div style="font-size:14px;opacity:0.75;margin-top:6px">Next.js · PostgreSQL · Prisma · Prompt Engineering</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cv-section">
+                    <div class="cv-preview-banner">
+                        <div class="cv-doc-icon">
+                            <div class="cv-icon-box">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                            </div>
+                            <div class="cv-info">
+                                <h4>CV_Bondoma_Sogoya_Nathan.pdf</h4>
+                                <p>PDF · 1 page · Format A4 · Mis à jour 2025</p>
+                            </div>
+                        </div>
+                        <a id="cv-download-btn" class="btn btn-cv" download="CV_Bondoma_Sogoya_Nathan.pdf">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            Télécharger le CV
+                        </a>
+                    </div>
+                    <div class="cv-body">
+                        <div class="cv-highlights">
+                            <div class="cv-hl-item"><div class="cv-hl-dot"></div><div class="cv-hl-text">Développeur Full-Stack Next.js 14</div></div>
+                            <div class="cv-hl-item"><div class="cv-hl-dot"></div><div class="cv-hl-text">PostgreSQL + Prisma ORM</div></div>
+                            <div class="cv-hl-item"><div class="cv-hl-dot orange"></div><div class="cv-hl-text">Konza RH — déployé en production</div></div>
+                            <div class="cv-hl-item"><div class="cv-hl-dot orange"></div><div class="cv-hl-text">Prompt Engineering · Claude · Gemini</div></div>
+                            <div class="cv-hl-item"><div class="cv-hl-dot"></div><div class="cv-hl-text">Licence 3 — Institut 2i Pointe-Noire</div></div>
+                            <div class="cv-hl-item"><div class="cv-hl-dot"></div><div class="cv-hl-text">Bac D (scientifique) · 22 ans</div></div>
+                            <div class="cv-hl-item"><div class="cv-hl-dot orange"></div><div class="cv-hl-text">6+ projets réalisés et déployés</div></div>
+                            <div class="cv-hl-item"><div class="cv-hl-dot orange"></div><div class="cv-hl-text">Disponible immédiatement — Freelance & CDI</div></div>
+                        </div>
+                        <div class="cv-actions">
+                            <a id="cv-download-btn2" class="btn btn-cv" download="CV_Bondoma_Sogoya_Nathan.pdf">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                Télécharger le PDF
+                            </a>
+                            <a href="mailto:sogoyanathn52@gmail.com" class="btn btn-secondary">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                                M'envoyer un email
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ CONTACT ═══ -->
+        <section id="contact" class="grid-cell">
+            <div class="projects-header">
+                <div class="projects-title-block">
+                    <div class="label-small" style="color:var(--accent-orange)">// CONTACT</div>
+                    <h2 style="font-size:40px;margin-top:8px;margin-bottom:8px">Travaillons ensemble</h2>
+                    <p class="projects-subtitle">Ouvert aux projets freelance, collaborations et opportunités.</p>
+                </div>
+            </div>
+
+            <!-- Image déco contact -->
+            <div style="width:100%;height:160px;border-radius:8px;overflow:hidden;border:1px solid var(--border);margin-bottom:40px;position:relative">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=1400" alt="Collaboration" style="width:100%;height:100%;object-fit:cover;object-position:center 40%">
+                <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(29,106,229,0.4),rgba(232,93,26,0.3))"></div>
+                <div style="position:absolute;inset:0;display:flex;align-items:center;padding:0 40px">
+                    <p style="color:white;font-size:18px;font-weight:600;max-width:600px;line-height:1.5">"Construisons quelque chose d'utile pour l'Afrique — ensemble."</p>
+                </div>
+            </div>
+
+            <div class="contact-layout">
+                <div style="display:flex;flex-direction:column;gap:14px">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        </div>
+                        <div><div style="font-weight:700">Localisation</div><div style="color:var(--text-secondary)">Pointe-Noire, République du Congo</div></div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        </div>
+                        <div><div style="font-weight:700">Email</div><a href="mailto:sogoyanathn52@gmail.com" style="color:var(--accent-blue);font-family:ui-monospace,monospace;font-size:13px;text-decoration:none">sogoyanathn52@gmail.com</a></div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon"><span class="pulse-dot"></span></div>
+                        <div><div style="font-weight:700">Disponibilité</div><div style="color:var(--text-secondary)">Disponible dès maintenant · Freelance & Emploi</div></div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                        </div>
+                        <div style="display:flex;gap:12px;align-items:center">
+                            <a href="#" style="color:var(--text-secondary);text-decoration:none;font-weight:600">GitHub</a>
+                            <span style="color:var(--border)">/</span>
+                            <a href="https://konza-rh.app.vercel.app" target="_blank" style="color:var(--accent-orange);text-decoration:none;font-weight:600;font-family:ui-monospace,monospace;font-size:13px">konza-rh.app →</a>
+                        </div>
+                    </div>
+
+                    <div style="background:var(--bg-secondary);border:1px solid var(--border);border-radius:8px;padding:18px 20px;margin-top:4px">
+                        <div class="label-small" style="margin-bottom:12px">Ce que je propose</div>
+                        <div style="display:flex;flex-direction:column;gap:8px">
+                            <div style="display:flex;gap:8px;font-size:13.5px;color:var(--text-secondary)"><span style="color:var(--accent-blue);font-weight:700">→</span>Applications web fullstack Next.js</div>
+                            <div style="display:flex;gap:8px;font-size:13.5px;color:var(--text-secondary)"><span style="color:var(--accent-blue);font-weight:700">→</span>APIs REST · PostgreSQL · Prisma</div>
+                            <div style="display:flex;gap:8px;font-size:13.5px;color:var(--text-secondary)"><span style="color:var(--accent-orange);font-weight:700">→</span>Prompt engineering & intégration IA</div>
+                            <div style="display:flex;gap:8px;font-size:13.5px;color:var(--text-secondary)"><span style="color:var(--accent-orange);font-weight:700">→</span>Dashboards, CMS, E-commerce, RH</div>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="contact-form" onsubmit="handleFormSubmit(event)">
+                    <div class="form-row">
+                        <div class="input-group"><label>Nom complet</label><input type="text" placeholder="Votre nom" required></div>
+                        <div class="input-group"><label>Email</label><input type="email" placeholder="votre@email.com" required></div>
+                    </div>
+                    <div class="input-group"><label>Sujet</label><input type="text" placeholder="Projet freelance, collaboration, opportunité..."></div>
+                    <div class="input-group"><label>Message</label><textarea rows="6" placeholder="Décrivez votre projet. Plus vous êtes précis, mieux je peux vous répondre."></textarea></div>
+                    <button type="submit" class="btn-submit" id="submit-btn">Envoyer le message</button>
+                    <p style="text-align:center;font-size:13px;color:var(--text-muted);margin-top:12px">
+                        Ou directement sur <a href="https://wa.me/242064133693" style="color:var(--accent-blue);text-decoration:none;font-weight:600">WhatsApp →</a>
+                    </p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div style="display:flex;flex-direction:column;gap:12px">
+            <div class="label-small">© 2025 N. BONDOMA SOGOYA // Pointe-Noire, Congo</div>
+            <div style="font-size:13px;color:var(--text-muted)">Conçu & développé à Pointe-Noire — sans template, sans magie.</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:12px">
+            <div style="display:flex;gap:24px;align-items:center">
+                <a href="https://konza-rh.app.vercel.app" target="_blank" class="label-small" style="text-decoration:none;color:var(--accent-orange)">KONZA-RH.APP ⤤</a>
+                <div id="scroll-to-top" class="label-small" style="cursor:pointer">HAUT ↑</div>
+            </div>
+            <div class="label-small" style="opacity:0.5">NEXT.JS · POSTGRESQL · PRISMA · VERCEL · IA</div>
+        </div>
+    </footer>
+
+    <script>
+        // ── CV base64 embed ──
+        const CV_B64 = "JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCA3IDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago1IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgNyAwIFIgL1R5cGUgL0NhdGFsb2cKPj4KZW5kb2JqCjYgMCBvYmoKPDwKL0F1dGhvciAoQk9ORE9NQSBTT0dPWUEgTmF0aGFuKSAvQ3JlYXRpb25EYXRlIChEOjIwMjYwNTA3MjA0ODE1KzAwJzAwJykgL0NyZWF0b3IgKGFub255bW91cykgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMjYwNTA3MjA0ODE1KzAwJzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKHVuc3BlY2lmaWVkKSAvVGl0bGUgKENWIFwyMDQgQk9ORE9NQSBTT0dPWUEgTmF0aGFuKSAvVHJhcHBlZCAvRmFsc2UKPj4KZW5kb2JqCjcgMCBvYmoKPDwKL0NvdW50IDEgL0tpZHMgWyA0IDAgUiBdIC9UeXBlIC9QYWdlcwo+PgplbmRvYmoKOCAwIG9iago8PAovRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0aCA3NTY3Cj4+CnN0cmVhbQpHYiIvLD5CZWpcUCgpI2ReZilqIVJqUDlgbzxiZyksZyw/MTg0bUxmKjVCaVA4blFNXGwiMyRJcnFcNC4iS0RhUztSYWs0bG9CRD5QRXJxVSRcZSUiVEYwVUdTPkdePmhZcWwxQC1tUDxIaEBKUj5kMnQwYGA4YmNtNVs4QTRcPyZdVWs2RGZrRiRscyFDJG4hR3JTdU4oLERGay5WSDxPOFktX1lnSm1QPSslSFkjMSkkKiZNSkpFbnBZXDk0WktUJEMxWSRycHApZV9vKUA2b0BLP3E5SC9DZDxFOVs3YVInOVIiSFwyNmNsViMsSiM2OWc+UmRcbl5OWU9kdHBMOmFZUFo6TGVZYl5XbkRdKU83PVNbQW8yLTNQIiUxKkxvZUg2clhUNF9aKj84UW1PZVo2RSJgIiEtL0xmSmciOzAmS28+KjQpLTgrMFlcQHBmaHE9NDFrR11zJVVdKElNTkMmYC9DXylHWmNwSGIlNUNHVmxgUzo6MUFPVEskUzxnRT5NTSE0SGxOLGlsc1FhcThbNmE+LUchX0xBZT9HY1g1TmNqbTNNdGg/ZkIjRyQ0ZG8sZW45UllBW0xzayRfM0VyLFY0ZmMiYU0kZl1odCM/PDVVUj85U3BVKyxwQXNWW0o/VFM9cToiXClXY2ElLllyQGRrJmdJUUtuWkEwQT5DYG5FXW9HYkZAOEhQQ0dkPGlpIkgvYGdiSDc6PSQtI1NtS0k3RWJoWEZOIltLJi07Pyskb0ZgTDEqTz8lRF5lUSIlRXMzaHNQNHMoLWdga0Y5ZGA1aFApYD0kVCdRYV8halpwREpcaDtERS42cmlES3FIRy1BcXVUSTIuNFhCUDgwWDpsaCY8TCx1QXQubmZmOGEqcGt1VV9rYC4zS1BMQkQ/J1AiRUFqMWlVZmZpWE9UOSRKLypdMW5ZW10+MjZWZkUpYkRRMVUpNGtUYXNma044O1cnRzdYa0onM0ZjMVpDcVNwWHEvOyJwTVdKdShxJi80YUBbM1ZlSlVOaCpqaEQ0OkBQXU8hYGFVc0I7OkJKMWdubT5vZmdKJysrSSVuWDw8LVFmRDZYSUBsY1ZdTTZZMUA0VVsyKFJrX1tWWTZaYUk0KFltZGw5T1slaSI2QEQtS1dRXj1iITtuWlNqJCtucnNQTF01NEZtcGxSTkNhSkBsYkAzTUoxbCQ8WGtXNHViQUwqT0lfJVo9amslc2BNaWFZOFs4OG1VIltkLllwISFnbD4ySE1jRDlDU2ROJkImQkUhMCJNRjwqWF8iU1VkJiFhM18iJk1JQlImaUApci88NykyOVRgNGhJXFwsYSd1Mmg9PjVNP0csLjQ6NWQ1QD00K2Y6MldLYyFXck4qcDw9IzI6JGkvaVtCMj5dbl1zI1xcZ1MsNyRicGxgQ2k9R1p1NTFePFMxWSUxJXMqMHVuK1ROXW5GRz9NRnRFJmFyPEZJQF1MYVkuZFMlOC9tK3JNa149aHFPQShtLzBNTGQpM3FMaF4vWys0IWRILis2UmA+bVBFIVNRK1FybCFNNjxTO1xxIl42Ll0oRmM1ZnBvX0plNixDWWFcUm1PJWpRSk5CKFY6Kz1SY29TZSo/U1gpY2NGU3EhL2k3Mzc+cDMzajluZDkvYmgiQCYqbzg1OChXTD4wMyY2UG9oVyxbci9JXzspLV5gcjQtUC90ZTxpLkxITCg2VUNySjZibCl1QF91TFM+OidjaTNROmo5b1l1PUs3VmooakE1UlNJTGxmKjxmJSYjXTttMltpUTwwY01QWGBQXSJOQkxuT0thdHAndTxUKz5OcD1sIlJxWCEtRGBZVFItTWFeaiY1V2tdYUc9RGJIJlBFbycucDc4Py1XU0ZbIjE2PD5dMmdANi5Mc2gzX11cVCIyTGtOKD02WW1AUThzYmBlTmNhY2dkTD91Z10qYVZdJ2kqV2FebiNUYlY2Xkp1KylXbFNKXV5fQEBhVnFDblEtQl1xSDNwU01mQ3AkZGNvJzY9SVZOK0ImcS41NGVHcGZSTURUQz9IMm5odXUjPkE9PiFUUGxOPD87PzxSYCw8ZkhtSmdSIzM6ZEAwdW4rQEpEJSFFYGRnV0BhaUNIbyRNKl9Sa20uR2RUXDg8MXA1WipYRk5pM2VNaC1tS3BUOyM4SFt0PE4wV3VfO0hEXEFxWUQuN1BraWM6dTNiamZIZ2VdIyJiODxWUjYraTNcby9fM0ElRUtMX0B1ZjUnODRUVSM/KkA1SkM+OFlLMldZSTIwZlBlOk9HWTJ0QT8kImUsOFxdXWtGLigkJj9dIlRdYWMvPyZlKSotQFcnJUJqI0YkLiRVZEpRLlpsR2UwVWRRT0o6cDRfX0dIW0EmTSw2OksiLHBCMG0iWUslWyZRbUknNXJYbGRNPi1HNVYmTVdjXjJONHFXXmtMazkpdDRfOWRKWFUmTydEZTZMSk4uPDhhWWxcdS1AXyxAUmhLW0dHNzxHNj1dYTY8KzFqUVsvY05OUjZbbltMLDRWPmpuQGByMSw9QkY9R0ElJXU8WSxYVFMrbEAyJm1AbixtZiwlQWBAO3BwdGlHSFIlaTFKUD9CaHMjVC9jMUY9V1JnW2tWaG8uS1YkZUEzRDRqZENEU2xoUjpdclQmWz1WW1MpYVhnTCskdGVGLFQ3XChvSEU6VEJEcCVCKFU+ay1UZSkwamFDMy9eWlZIVEUlTyghYyVBQTU5QlxcUy1CJ1hgTVM6Vj5fI2BZQWA1QS4kZUxVK2IlVCNxMU5pZHNlRTtqYkkjQmVsYmhwVDw1bCZiJlsyJG84I3FOYmlYaCRmWUdXLkZELltaN1lUKFEtdSRKOmVWXiRaUWsnSS4xKT0iNSFyNnRBJHVtJS5Nb2YoLDNAJ2U/K3UpbnFMcyFSVmgmTilXc2w2SCQ3VTg7TEkrVlxbck9lWkoza0g3NjZiUUZvWiJTK2g/PlleXXJQWz1nOWBFLFVga2dpQD9MbDNBLTRAbkpvND08KFJgUlkrKjVCTzVzZlY7Pm45P0ViOjVbbElkWSk8JUtnK2IsP3VbS0xEM0BsPjFtPyxmLURqM3AsaVYqWjRQSktibko9bkhRSSoxcFIpWSJkJ3VsZjxLNi0+XCtbQEIociYwb2xORyQ1XCZTXjlSMUBEbEwiMi9DQidZaW1YIiRyYWhxRGlQUE5RTUUoZDlUW21AJj89RjdFQ1RPbmNKYFM0SHFxITcoWk1xaThsVVUnUlc7aGhsVj4mSG1kRV9COz1vJ0FcSm1JZTJUWmJDMFlpJF4vUWgsJ2IuXCVPNkB0QENWKzslTiI6WSVAO04vQlxcUy1CJ1lrXVM8K1I/NU0iKDBxIz0uJXBLbzZuZTJOTVNcUCxcL0wvUGxoLEtnN1UnJ2BCSFdaKnIhXVRgUTovV24nbmZrQi5JSmhCU3RTamNQb2lZdERwODBCMyYtbWNcNFlyLmFZTk9wcGNDYE9jSWxwak9ANEtrKmBeVjNDXCtxNTluOFwhVD8oSzxnVVs2N1U+LFdNVz9YbnFmXV5vTCFbUDBZMDJWaTNTJlZqMkgsPENCbmNgPmZNLWBpNGoiQ0MrSnIlak1DVC5oPGtCOjljdTZdbD8hblImdSE/L0BiXkA7JWA3ZDhaI1pyO25PMD1maT1QT21GQFo0Z1A3YV4oVlowTGsySEEnQ1tyPCRgMEEwcEFLR2NbXSlzOEchbGxNK10/NGplbG1JZTFFL0VaN29nJXNKPyFJVklSMTlWLSNQcDBxQ2N1aVpqbEcuNWFoNkVGcmNOSkhaLzo3UlI2dSclblRTOjVRRlViVFwhTmd0KytKWmJHJzNXUWJtMCRbJy1RXFEkITFDY0I/UC1qMm5PZzgvWHBMXUNpO1dnaz1qQiRoaGM7U1c/TzRhb3Q2a3JiPztmYS0xbFEhZys4b1NzNk02L21bSjpubVRaXjY/RlFTOS1WQGtyb1FII1heKmBydCJbPDwnSidzUFAkTXRVcnE8TiZaLmo8MXJwNFQ1WGZVTCJZJ1ZyMldnV1FJc2ZaZ00jUTspZEdmZlZDLEBDZ0tObz1sbGdANWJVZ2dDUT9ZcjovQ2Y0WUBRbC1BIVheKykqcm4yV2FLTWU8IjVePyM4SEhVOmpwMF83aUM9PlJeTT9LXmNbUUZTP15Wbm5JbjAmY2VgUWMzLEQ2Vyw0PlUkSC09cEtJJldbM18sLHJRLyZqI1NQdU5zNzpiIVM8bltoSztbY1BecjVPUDhtQXRYVlsndGInQzJfOUlkZUhOXmhjV0dQckpJZz5gUz85clxmNWUxZkAvS1pzKD9VNFFEXi45M1FLZm5dUjYpQjMkWSw/ISZES3NPMzxlX0E2WENTKkxxXUozQiZgMzduaz5qVyxXWWhUO2FNWjEqJmtaVlc0VnM5R2ZXaSguTzlOQltmIyM3WklHRlFiWmZxNylyL2drcjxHVUxzV15BVUYpMk5SQEQ6J0xBRDxONlViLy80T007YkpuYTFKb2ZgdStPIV9tLydeTCNlZXBGUVUmLSMuJWhDR105KGchJG5tLWRSNDZIZFpnU1RxcElIQDEwYnFiRDAsO3U8P0s/b047QGFGU05lQDEiNiMjX3JGXSNicjhScEJpKTFVbF1hdSFOYz42SUBEOkcqQzdORk1pPGloWVFHLj47KzEyXzM9TXE7WywhXzZHKklEbUAqaSY7XnBoWjpmKl5AJW02a0hScSpqdEVwXCJyKCstdGp1OUY/K0s9bChhMV00U0hVL0xwSC8vKWVPXHFRPz5HZV9xLEgnaFxPLytHJW41IjpjUmZwZFVpW0Rob1UiIkwuODc4LSRDMCZpYlA6aSoybzAxNjtKdFJuTm5JaGIucHJaKmgnQ2AqJD07RGcxZk1DcG8rNz9scWNDMiNvMlNeY2tGTFVyPUtGIjVoMitsTz9dOmRYWzdMIzRRdTRKTz9AP14objQyIVkpQj9hWVxPTV4iOzJSSWI8PzpOQ3FqQUlXQmQtZlNkIW5fZW5MYTZEUGVAIWpGcUc8LypfIUtGJE5VSCZCOVlNRjllLEhtZi1xKlhMXjkuWU1fb0RZJCshbHRlLXAzLEZHYSYxPU50SD1MbGhUMyNpO0IxI1UhK05xZkdmaVZwclxmMzFxTzdxJ2VVQG0ycFdyMkkkLUFVcmRNWjE5VnFXYGpCXWNWL1opZDFTQU9CTVQ7UnNoQkA5OiMiNlhIIlFeM2NXTmwqVysyUCwxREs4blhMU2BZIVBBckRmI1s0WHQkWkA6ImYiWk5wWVIiUVdcL0krREtUZ14kYjdENGhxJXJpOnVbV10zYWxuLk9fbz1rTmxiN2tNMTpSWXJxZlhddGBYYVtnRHMtbGBwXihnV2ZETzw9UVJIU19INGs9c3FubWg2cidzQ2ciO1RjZytgZSgkIWktWFoqO21oOT5sQFtXWj9NRW1yTVdHNShaSXEzNUNfcHQ3W1k8L15GXkNiIy1BQ0hxMXU7VDVlZ0hHUVZKWmRpTW4wPUpRJW4pcF9WRyZoUikxdD06I3A5QUtub3MuM0I3N2lAJVFMJjJjcmQ6ZSpnQ2hCMGc9ZHMnYXMwRzJoUDlqWzc9M0NHWi83J0kpN2pKUFlLcjUzbFEiWTJmdWRYJks1ajdHZ1xoYXM3cFdCOlpONTZcNl9iR19jNSsxIS47LSE7RERTPldWcWc6JUtOR2ltWUVuai4oZlMrXWtNXVxVSG4/STxZci5uWXBSQTFPUWhEdEoiW1c5a1gkSHVTOU1CO3FTPFU9K0VxOGtbRGYnV0FJPEtwXkVkQGlMJEklImw6TiguXVN1VU40cFQyb2s5aV0jZUldQEdEO3NxLGpxKiVLIUNTY0RmV2pZTWUiVC9gY0AxQ3I6bD8sKy1YYG49O2ZeayErRiU2dS9jOUxda0MoVSI4LEZyb3BGT0luOjM0M2kiQDphWjtpUFpnQm1lPkZSZ00/Jk5IUVwsKCI2aTNyLWBjUjlwOT1ZXCs3MUI7WWNoL04tMmQ6RFM6WypgZlYtZyNoKDokZWNUaGwtbjgmXk1wO21XbzNHIj5FWlE/QVNlXmlaNWRvSXMoVWs4VTRwSDMmK0s3ZSZ0Vik3SGpgVyFNT14vWXFPJEhHWE1vIT1vQydHMGAoLyE7PCZdVT0xdUFdViMsZVRkRFRTbWRxMDYhIXQkJHVbXEVfPEJfU25DdVQqKi4mI0I3ZywqPlRKQC1aTlguKlo2Ik09PyoiYy4+SyQkVlwzP2tEXCJJNStCRWRDIlQnbS8mVD9qa1VzZTFZN1EpKVswWHBbNE0wMGAsM0NKbTROTzppRiRWVltKaVZoZ0dtbz0jR1VWQEoqLCJEMUIuMUlKXCZtUzo+IWJqWTVHK1xlOEtQJT51PS0oZj0xIThyPy8yMHF0SiJQU0I3Q0BSTmQiLjRIR2VgSkJbJDtHb25UTVdwRGU3KixoOE02KSRcWk5obUBDaSotc2VSMGBAKUBlJl1lLEFwY0tCPCE0XW4tR1EyJ2xmLUVxYFheZiInTWlPaEspLGZnOUUtRCtDNSlrNDAqbUdwRnIlS11PR3FuamxrKCQtUGhsamNRYzAmc2VSYWI5TEdALFY1UW9mWChvNiMkWHVKIl1xJmRxTCI5VkUhW1UucV5bblg1Q2BbT1YyYDBoSUdgSzhlLy1ZXidmQz5FUldqZVEmZmw3N2xYSUpBTFY6UjtJVFRYPFQtZ1JGZyc5S1UvVmE1NG91Zm4+Wj1kMHBkbU1nX2VjXG9AQUw8ZCIuYSpEVHAnQCdBVW02ZmdXTHVJMkFKPmlzX15UKVhZV2lqcyk6QyFtLzs8LFJEVFxvOiNdV2EjLSNEPFkhbnNiY0QzcXFZQnQkViFtYUpJSGZcaDk7RG1ydWc5UyshdD8xc0tKIzUzNFVdQk9yRUgrQ04kWUAxKCZoQ1wjaGgqUzcsPEhHWzdBamY2KThTS0B0YyVxVDJQMHVgclJMcHVDLGMtP24xYT5uZTg0ak9lQnI3NkYmMU1Qb1djSW4iUkJEYl8/OjMzP2hGVF4rLis0SGNHOkhqYis1K2ZxQXVfdSpVNzVSPGZaUF8zVGcpZzliaF46RGdLKVA0PkdZdEhlISt0b20kaGF1ZyVEdU9cVUE2ISdSWi9UbkQuXDwzOF42PEpZWEBAKWVQW0YrU1ZsYm0vO0BbWEZmRmxRclQ8KTs9NHVWWDBAa0gvPyw6LDNpYlhpYzc0czNyQWZQVi5WdEE9UUdXL2QzMyovb2loQzZzLElgJi5aWjljYG5oZiomJi5ZMUVdczQoKShbUFdsW3FKdUpmXURRKj4/J0BaaCRxaktYNHMsVlNmbyFvJlBZWmZNK0JIWCwrPTxVJzlRc1U2bzVzQWBacm4rTGhKbWBOQ1RgNWtzYVcjWydxWVw/KilvN28qUltJZUwtYHMoVW9hODdtIWs0OWY3Xyk9aGI6UlFWSCwtSiZmLGpEOnMtbllPN2lxTkQvR0hmPnIsRDROP0RkXSxrNyU3bTM/JlVbS2goVEppIzwzSWNCbTJtKl9lP2E4WEhDM2BuVylLRGQyJWkhMzRRNDgyO1EvTjhBWWs2alc2Oi5wcDo4JTttY2JUYUlcSUpccCxAZ2s8PFt0RE5LKVdnb1AuOmlGT0BAJWM2bzlIY1giOk9qTmMySzhBOGVscCQiUixIMldXYG1lZkE4MVhuIU0hRXByaidtXmJYLG4kXkM1RmFJSjBdOkhBOmU2V3MzKWJtTGRmS2U/LXFmWWRqSWNiPiJdOUVub2c9PmxjNVZPRjZAJW9uPzsnOzZnNVZRJVhRbWBOaTgwRjlKJjUzY0RBZ0BwXSdGNiNtIj5iSEtjcFJUdVUsIixCQnAlKjVyJjVAVTtOWEVJTDBUWFBXbE8iKDNFNmVDLS8kODBGYSJvaUNxP1EwNDczcUZtYzIkLl9kJXQ+Y1xiRz44S2M0ODVNMVtSSExvYzhKUW9lPkcmVCNXVGMvZiMmPHBWPiUhIms3KHNyaGUxQy4zYWFIP28sVUdLdHRvSCk6I0BBPGBwNEcwazwoME0hYjJyUC9YNyRqKVAsZD1bTGlTLi40KWA2ZlJDMl1EQ1ttQFZIPl9xMFlRXW8jSFBqSnNXMComXyhiSzlYJSMyY08kXlY0U2tJSVBhJGIpJzJMWHU6ZGJjVz5UO0lla1ZFT2EnRWxHWSJUUzg0VllfTlQpK0BpWlQ+IUxHWG1EMWxAJzEsVGJBXiptdUdYZGNvZDgtLVg5TEJUSmJeTExUK2dGMWM8UUNmXWtKanBLTlkubkZjKXM3PiIiUWBAKGltMF85STByVWc+cVtiQ0dwMlspckhlcU1HOy1EUTclL1dQKzo5SDUnTW9yTmIyPEMlbmtsL0s1WHNmNS1pTFxBJjprJSE9O3BkY1NaN0lOdW40ZipSTlA5LHQmT2o9YShUZy4nQE5LPCkwdU9ERl0jYCc6LTMyR01aRThMKkhESElJZkxLU11RJUZQcS9KMUNcbXMuVUQkbydhZVE9US1fclVpXHRxbjYoRlExcyc8JEhNbm4+dFRta148ZjkkZDVPR1w4XE5QLG9tZDRxZ0lLPj88JmZQL08wJ0QkQlNkaURvaCdxZmdaUyFXcl91UVNbZHAjak9GJDgzMT90LGlsOjlebFwwcGg/YWpjRHNeXU5OX10qYTxdMy5xcCpYVzQwTk0nKkUjO01XMG0mZU9MQzhqJ1FRVCdNSl9sdStaPVYqcz1gMEE1ZWFdZmgvWVc8WHVJP0s8OiYlXF9CXi5uOydtLCJQLDgwSHArPiJPb01kO05Jcm1rOWN1R3FqV09qVGE6Pk9EYkFmS0khXmtnUCZGLiVMPy5xTSxpOWMwSHUublg3OCFjP2FRSFxzXjNwRDRrViVrOWEmXydnLzBsPjdSdURgbjBLbzRyaC1RVmQhb2RSSF45Wy9lWTdTMGlLcS4+RjBYOkBqV0olcWBxVFlOLldoLz03STxJR2E5anBMNUAnKT1iW11mTmJSJmQmV0hQXEIyPjc9VVdIL0VMXGJnNnRrSElgRFJrQCVpIWNkZWdVVEAmS3NeNlNISj43L0ZGYEBCV2VCKCQoOCspYlMuN2crVD9KPTFoOSJWUz44TktkZ184KWVuSDpUaC9wT1tvUD9PLDUudDhxPD4jR2JtXzVjcilqOyNwbDc0NGFKXkBUIVchNisoLC06L242KzhSK0lIT2hvWlZ0L1EhZGZoLjopKjhWYVpfPzcwKERPRVJ1Rk5jLjg8QmpNbl1VRTk7ME8qUS8oIms6L0NORHM6bDgmQlgoOlRDbGxPYmU9TU5KU3FwO05IKm9HXCc1LGQ4RHM8JClzaEpJSXRMOkhXI28tST1NTE5dNm9UOz9yZmU3SG4vIW1bbVpAN0hDJ1BIVihBRGBaVEBWKyRgUVdoaVY0YXFTbkBYYz89Kkp1XXQvZktWM1I6X1BXbyhZWFtnUG1lTlU2UiU6TVJGQCcoc3FKS2JDVls9KkMpZjBBRD0iZy5CRGZaTHBeP3RiPz0hbCo+c0kyNC9xcUZqV1tvRCdBc25yOjw+aEc/MkMwOig1KDwzUSVMMGBQWT1ZWkVCJSdAcmMpQGozIiY2Z0BzMzdPZypRLEBUNklPYyJsISZsSiwnMDxxPD5sN24/cDtfIlJhJT5DUkhPRiFBOGo4OEtDLDk+OC4hI3EqaG5oWkdaPVdGRVg8ZlRwMzckKjRIUVs9UTgqS2xGYyoxYk0kbCJESWJoMVZSN1A1KGYlb1A/X20wVVdIVVRgP108LDlgR3RPWiUlO1cncyZWTSQuYzhRcmwsOyExOnNXLjIqJj1MO00+NC1pZCEnbU1MP0RpOzdJRjBZN2siVGJdN3QsPCkiRk9bM2dGPUBQWFxNNnE0TlI5N1R1L01PYDE7ZCQlJilAQXRuVGJdSm9dL1NBLyJwaig6cVNdIkk5WlxBY2JeZnRuYl5QJl9kQzhpLDpVOHMuVD9rKTZsSFNubjlhakxQcio7aERyRD8lLkwlTkwlVEQ0aGguUTtPM2hNXmVrU2I7RkxdWTQuIllXciJSbXVZcTIsI2xDNmlzPU08YEsncDYpX0NXO34+ZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgOQowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwNjEgMDAwMDAgbiAKMDAwMDAwMDEwMiAwMDAwMCBuIAowMDAwMDAwMjA5IDAwMDAwIG4gCjAwMDAwMDAzMjEgMDAwMDAgbiAKMDAwMDAwMDUyNCAwMDAwMCBuIAowMDAwMDAwNTkyIDAwMDAwIG4gCjAwMDAwMDA4ODYgMDAwMDAgbiAKMDAwMDAwMDk0NSAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9JRCAKWzw1N2E4MTc4MTIyZjMzNjk4NzEwMzU4ZjFkMTBlZWMzND48NTdhODE3ODEyMmYzMzY5ODcxMDM1OGYxZDEwZWVjMzQ+XQolIFJlcG9ydExhYiBnZW5lcmF0ZWQgUERGIGRvY3VtZW50IC0tIGRpZ2VzdCAob3BlbnNvdXJjZSkKCi9JbmZvIDYgMCBSCi9Sb290IDUgMCBSCi9TaXplIDkKPj4Kc3RhcnR4cmVmCjg2MDMKJSVFT0YK";
+        const cvDataURI = "data:application/pdf;base64," + CV_B64;
+        document.getElementById("cv-download-btn").href = cvDataURI;
+        document.getElementById("cv-download-btn2").href = cvDataURI;
+
+        // ── Theme ──
+        const html = document.documentElement;
+        if (localStorage.theme === 'light' || (!localStorage.theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) html.classList.add('dark');
+        document.getElementById('theme-toggle').addEventListener('click', () => {
+            html.classList.toggle('dark');
+            localStorage.theme = html.classList.contains('light') ? 'light' : 'dark';
+        });
+
+        // ── Mobile menu ──
+        const mobileMenu = document.getElementById('mobile-menu');
+        document.getElementById('nav-open').addEventListener('click', () => mobileMenu.classList.add('active'));
+        document.getElementById('nav-close').addEventListener('click', () => mobileMenu.classList.remove('active'));
+        document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => mobileMenu.classList.remove('active')));
+
+        // ── Visibility ──
+        const vo = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.06 });
+        document.querySelectorAll('section').forEach(s => vo.observe(s));
+
+        // ── Active nav ──
+        const navLinks = document.querySelectorAll('.nav-link');
+        const so = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { const id = e.target.id; navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + id)); } }), { threshold: 0.35 });
+        document.querySelectorAll('section[id]').forEach(s => so.observe(s));
+
+        // ── Smooth scroll ──
+        document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const t = a.getAttribute('href'); if (t === '#') return; e.preventDefault(); document.querySelector(t)?.scrollIntoView({ behavior: 'smooth' }); }));
+
+        // ── Back to top ──
+        document.getElementById('scroll-to-top').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // ── Counter ──
+        const easeOutQuart = x => 1 - Math.pow(1 - x, 4);
+        const animateCounter = el => {
+            const target = +el.dataset.target;
+            const start = performance.now();
+            const step = ts => {
+                const p = Math.min((ts - start) / 1200, 1);
+                el.textContent = target === 6 ? Math.floor(easeOutQuart(p) * target) + '+' : Math.floor(easeOutQuart(p) * target);
+                if (p < 1) requestAnimationFrame(step);
+                else el.textContent = target === 6 ? '6+' : target;
+            };
+            requestAnimationFrame(step);
+        };
+        const co = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { animateCounter(e.target); co.unobserve(e.target); } }), { threshold: 1 });
+        document.querySelectorAll('.fact-number').forEach(n => co.observe(n));
+
+        // ── Filter ──
+        const pills = document.querySelectorAll('.filter-pill');
+        const items = document.querySelectorAll('.featured-project, .grid-card');
+        pills.forEach(pill => pill.addEventListener('click', () => {
+            const f = pill.dataset.filter;
+            pills.forEach(p => p.classList.remove('active'));
+            pill.classList.add('active');
+            items.forEach(item => {
+                const cats = (item.dataset.category || '').split(' ');
+                item.style.display = (f === 'all' || cats.includes(f)) ? (item.classList.contains('featured-project') ? 'grid' : 'flex') : 'none';
+            });
+        }));
+
+        // ── Form ──
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submit-btn');
+            btn.textContent = 'Message envoyé ✓';
+            btn.style.background = '#22c55e';
+            btn.disabled = true;
+            setTimeout(() => { btn.textContent = 'Envoyer le message'; btn.style.background = ''; btn.disabled = false; e.target.reset(); }, 3000);
+        }
+    </script>
+</body>
+</html>
